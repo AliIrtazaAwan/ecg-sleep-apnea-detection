@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/36859052/README.md)
 # Sleep Apnea Detection from Single-Lead ECG
 
 Per-minute sleep apnea detection from a single-lead ECG, using RR intervals and QRS-amplitude ECG-derived respiration (EDR), on the PhysioNet [Apnea-ECG database](https://physionet.org/content/apnea-ecg/1.0.0/) (70 overnight recordings, 31 subjects, 34,271 scored minutes).
