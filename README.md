@@ -1,16 +1,11 @@
-[README.md](https://github.com/user-attachments/files/36858730/README.md)
-<img width="843" height="412" alt="apnea_examples" src="https://github.com/user-attachments/assets/28c9d5b3-d4da-4567-8596-ac8bcf6e7bd5" />
-<img width="428" height="432" alt="apnea_roc" src="https://github.com/user-attachments/assets/21bfee93-71f5-4d04-b94e-12ffffb0f2ae" />
-<img width="416" height="432" alt="apnea_record_level" src="https://github.com/user-attachments/assets/7ef8f4ca-8d57-402f-b9de-ddb6c544eb6d" />
-
-
+[README.md](https://github.com/user-attachments/files/36859052/README.md)
 # Sleep Apnea Detection from Single-Lead ECG
 
 Per-minute sleep apnea detection from a single-lead ECG, using RR intervals and QRS-amplitude ECG-derived respiration (EDR), on the PhysioNet [Apnea-ECG database](https://physionet.org/content/apnea-ecg/1.0.0/) (70 overnight recordings, 31 subjects, 34,271 scored minutes).
 
 The main evaluation tests on **subjects never seen in training**, because minutes from the same person and night are strongly correlated and a minute-level random split would overstate performance.
 
-![ROC curves, subject-disjoint cross-validation](images/apnea_roc.png)
+![ROC curves, subject-disjoint cross-validation](https://github.com/user-attachments/assets/21bfee93-71f5-4d04-b94e-12ffffb0f2ae)
 
 ## Pipeline
 
@@ -46,7 +41,7 @@ Always predicting the majority class gives an accuracy of 0.619. The CNN and the
 | Gradient boosting | 44 / 47 | 18 / 23 | 6.4 | 0.86 |
 | 1D CNN | 43 / 47 | 17 / 23 | 5.1 | 0.90 |
 
-![Predicted vs labelled apnea minutes per hour, one point per recording](images/apnea_record_level.png)
+![Predicted vs labelled apnea minutes per hour, one point per recording](https://github.com/user-attachments/assets/7ef8f4ca-8d57-402f-b9de-ddb6c544eb6d)
 
 ### Secondary: official Challenge 2000 split (train a/b/c, test x)
 
@@ -62,7 +57,7 @@ Reported for comparison with published work only: 23 of the 35 test recordings c
 
 RR-interval and QRS-amplitude changes around an apnea minute (left) and a normal minute (right). The scored minute is shaded.
 
-![Example input windows](images/apnea_examples.png)
+![Example input windows](https://github.com/user-attachments/assets/28c9d5b3-d4da-4567-8596-ac8bcf6e7bd5)
 
 ## Files
 
@@ -74,7 +69,7 @@ RR-interval and QRS-amplitude changes around an apnea minute (left) and a normal
 | `record_level_cnn.csv` | Per-recording summary for the CNN |
 | `cnn_official_split.keras` | Trained CNN from the official-split run |
 | `apnea_macros.tex`, `apnea_rows_*.tex` | Results exported for LaTeX |
-| `images/` | Figures |
+
 
 ## Reproduce
 
