@@ -1,0 +1,60 @@
+Files needed=247 found locally=0 to download=247
+Records=70 subjects (inferred)=31 minutes=34313 apnea=38.1%
+Label check, apnea minutes read minus published table (non-zero only): {'x27': -1, 'x28': -1}
+Official split: 23 of 35 test records come from a subject who is also in the training set; 12 do not
+QRS detector vs the database's machine-made .qrs files: sensitivity median 0.9989 (min 0.927), PPV median 0.9950 (min 0.824)
+Records with agreement < 0.95: {'a02': (0.999, 0.824), 'a06': (0.999, 0.876), 'a12': (0.998, 0.944), 'b04': (0.97, 0.937), 'b05': (0.931, 0.905), 'c04': (0.998, 0.939), 'x13': (1.0, 0.949), 'x14': (0.999, 0.934), 'x15': (1.0, 0.933), 'x17': (0.927, 0.924), 'x25': (0.999, 0.894)}
+Labelled minutes dropped (no full minute of ECG): 42; minutes with too few beats, kept as all-zero CNN input: 30
+Scored minutes=34271 | CNN input (900, 2) | tabular features 120
+CV fold 1: subjects train/val/test = 22/4/5, minutes = 25528/3336/5407, CNN epochs=8, 47 s
+CV fold 2: subjects train/val/test = 21/4/6, minutes = 23668/4906/5697, CNN epochs=13, 38 s
+CV fold 3: subjects train/val/test = 19/5/7, minutes = 20607/6860/6804, CNN epochs=17, 41 s
+CV fold 4: subjects train/val/test = 19/5/7, minutes = 21080/4271/8920, CNN epochs=8, 31 s
+CV fold 5: subjects train/val/test = 21/4/6, minutes = 22789/4039/7443, CNN epochs=7, 30 s
+Official split: subjects train/val/test = 18/6/25, minutes = 12599/4424/17248, CNN epochs=15, 33 s
+CNN parameters: 30113
+
+=== PRIMARY: subject-disjoint cross-validation, all 70 records | minutes=34271 apnea=38.1% subjects=31 ===
+LR       acc 0.874 [0.845,0.904]  sens 0.813 [0.740,0.871]  spec 0.912 [0.876,0.946]  f1 0.831 [0.775,0.870]  auc 0.942 [0.923,0.960]
+GB       acc 0.853 [0.798,0.895]  sens 0.726 [0.589,0.821]  spec 0.932 [0.906,0.956]  f1 0.790 [0.699,0.848]  auc 0.936 [0.911,0.956]
+CNN      acc 0.877 [0.835,0.915]  sens 0.821 [0.698,0.912]  spec 0.912 [0.878,0.942]  f1 0.836 [0.756,0.888]  auc 0.934 [0.896,0.965]
+GB-1min  acc 0.777 [0.709,0.830]  sens 0.601 [0.454,0.720]  spec 0.885 [0.860,0.910]  f1 0.673 [0.545,0.755]  auc 0.858 [0.803,0.898]
+GB-10s   acc 0.604 [0.541,0.672]  sens 0.357 [0.287,0.433]  spec 0.755 [0.693,0.819]  f1 0.407 [0.328,0.474]  auc 0.590 [0.522,0.655]
+paired difference CNN-LR     acc +0.003 [-0.024,+0.031]  auc -0.008 [-0.033,+0.015]
+paired difference CNN-GB     acc +0.024 [-0.023,+0.082]  auc -0.002 [-0.036,+0.031]
+paired difference GB-GB1min  acc +0.076 [+0.054,+0.109]  auc +0.077 [+0.053,+0.114]
+paired difference GB-GB10s   acc +0.250 [+0.202,+0.295]  auc +0.346 [+0.291,+0.398]
+always predicting the majority class: acc 0.619
+
+=== SECONDARY: official split (subjects overlap) | minutes=17248 apnea=38.0% subjects=25 ===
+LR       acc 0.887 [0.855,0.916]  sens 0.841 [0.743,0.901]  spec 0.915 [0.876,0.950]  f1 0.849 [0.770,0.892]  auc 0.955 [0.934,0.970]
+GB       acc 0.878 [0.819,0.915]  sens 0.802 [0.619,0.892]  spec 0.924 [0.884,0.961]  f1 0.833 [0.711,0.892]  auc 0.945 [0.905,0.969]
+GB-1min  acc 0.826 [0.763,0.869]  sens 0.743 [0.540,0.849]  spec 0.876 [0.825,0.919]  f1 0.764 [0.603,0.844]  auc 0.896 [0.833,0.936]
+GB-10s   acc 0.679 [0.627,0.742]  sens 0.485 [0.368,0.598]  spec 0.797 [0.737,0.845]  f1 0.534 [0.393,0.634]  auc 0.703 [0.621,0.771]
+CNN      acc 0.898 [0.870,0.923]  sens 0.901 [0.847,0.939]  spec 0.897 [0.850,0.932]  f1 0.871 [0.805,0.903]  auc 0.966 [0.948,0.978]
+
+=== official split, test records whose subject IS in training | minutes=11358 apnea=38.5% subjects=18 ===
+LR       acc 0.889 [0.848,0.927]  sens 0.845 [0.729,0.912]  spec 0.916 [0.859,0.959]  f1 0.854 [0.771,0.894]  auc 0.956 [0.933,0.973]
+GB       acc 0.877 [0.797,0.927]  sens 0.804 [0.577,0.910]  spec 0.923 [0.877,0.960]  f1 0.835 [0.683,0.898]  auc 0.942 [0.889,0.970]
+CNN      acc 0.909 [0.879,0.938]  sens 0.902 [0.829,0.950]  spec 0.913 [0.871,0.952]  f1 0.884 [0.820,0.917]  auc 0.969 [0.949,0.983]
+
+=== official split, test records whose subject is NOT in training | minutes=5890 apnea=36.9% subjects=7 ===
+LR       acc 0.883 [0.828,0.941]  sens 0.831 [0.690,0.942]  spec 0.913 [0.850,0.963]  f1 0.840 [0.645,0.923]  auc 0.954 [0.909,0.983]
+GB       acc 0.879 [0.822,0.939]  sens 0.798 [0.633,0.933]  spec 0.927 [0.846,0.982]  f1 0.830 [0.552,0.927]  auc 0.950 [0.881,0.987]
+CNN      acc 0.879 [0.817,0.925]  sens 0.900 [0.833,0.955]  spec 0.866 [0.729,0.932]  f1 0.846 [0.666,0.906]  auc 0.960 [0.924,0.981]
+
+=== RECORD LEVEL (cross-validation; truth AHI >= 5.0, prediction >= 5.0 apnea min/h) ===
+LR   apneic records found 44/47, non-apneic records cleared 20/23, apnea min/h: MAE 5.1, r 0.921
+GB   apneic records found 44/47, non-apneic records cleared 18/23, apnea min/h: MAE 6.4, r 0.856
+CNN  apneic records found 43/47, non-apneic records cleared 17/23, apnea min/h: MAE 5.1, r 0.897
+Five worst records for the CNN:
+record  ahi  true_apnea_min_per_h  pred_apnea_min_per_h  minute_acc
+   a18 82.4                 53.74                  6.87        0.19
+   a09 31.7                 46.18                 17.70        0.51
+   a11 14.0                 28.58                  0.77        0.54
+   x01 63.0                 43.10                 28.05        0.67
+   x20 43.0                 30.94                 16.05        0.70
+
+TF=2.21.0 sklearn=1.6.1 numpy=2.1.3 python=3.13.16 GPUs=2
+config={'FS': 100, 'CTX_MIN': 2, 'FS_RR': 3, 'SEED': 42, 'N_FOLDS': 5, 'BATCH_SIZE': 128, 'MAX_EPOCHS': 40, 'PATIENCE': 6, 'THR': 0.5, 'AHI_THR': 5.0, 'N_BOOT': 1000}
+runtime=7.5 min
